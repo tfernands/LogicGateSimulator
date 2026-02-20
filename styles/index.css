@@ -24,56 +24,97 @@ body{
 	flex-direction: column;
 }
 
+button{
+	font: inherit;
+	color: inherit;
+	background: none;
+}
+
 header{
 	position: relative;
 	min-height: min-content;
-	background-color: #001b2e; /* Blue NCS */
-	border-bottom: thin solid #008cba;
+	background: linear-gradient(120deg, #001b2e 0%, #07233a 70%, #0c2e46 100%);
+	border-bottom: thin solid #0ba6d8;
 	box-shadow: 0 0 1em 0 black;
 	z-index: 2;
 	overflow-x: auto;
 	white-space: nowrap;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: .75em;
+	padding: .2em .6em;
 }
 header *{
 	white-space: nowrap;
 }
+.toolbar-group{
+	display: flex;
+	align-items: center;
+	gap: .3em;
+}
 .fright{
-	float: right;
+	margin-left: auto;
 }
 @media only screen and (max-width: 450px) {
-  .fright {
-  	float: none;
-  } 
+	header {
+		padding: .2em .3em;
+		gap: .4em;
+	}
+	.fright {
+		margin-left: 0;
+	}
 }
 
 #project_name {
-	background: none;
-	border: none;
+	background: rgba(255,255,255,.05);
+	border: 1px solid rgba(11,166,216,.35);
 	width: 0;
 	min-width: 8em;
- 	padding: 10px;
- 	color: white;
- 	font-size: 1.5em;
- 	vertical-align: middle;
- 	text-align: left !important;
+	padding: .5em .65em;
+	color: white;
+	font-size: 1.25em;
+	vertical-align: middle;
+	text-align: left !important;
+	border-radius: .6em;
+	transition: border-color .2s, box-shadow .2s, background-color .2s;
 }
 #project_name:focus {
 	outline: none;
+	border-color: #33d4ff;
+	box-shadow: 0 0 0 2px rgba(51,212,255,.25);
+	background: rgba(255,255,255,.08);
 }
 
 input[type="file"]{
 	display: none;
 }
 .btn{
-	padding: .8em;
+	padding: .65em;
 	margin: .2em;
 	border: thin solid transparent;
-	display: inline-block;
+	display: inline-flex;
+	align-items: center;
+	gap: .35em;
 	vertical-align: middle;
+	border-radius: .8em;
+	transition: background-color .2s, border-color .2s, transform .2s;
+	cursor: pointer;
 }
 .btn:hover{
-	border: thin solid #008cba;
-	border-radius: .8em;
+	border: thin solid #0ba6d8;
+	background-color: rgba(11,166,216,.16);
+	transform: translateY(-1px);
+}
+.icon-btn i{
+	font-size: 1.3rem;
+}
+.toolbar-btn{
+	padding-inline: .7em;
+	font-size: .95em;
+}
+.toolbar-btn span{
+	font-weight: 400;
 }
 i{
 	vertical-align: middle;
@@ -85,11 +126,16 @@ h1 {
 }
 @media only screen and (max-width: 450px) {
   #project_name {
-  	padding: 0 0;
-    font-size: 1.1em;
-    text-align: center;
-    height: 50%;	
-  } 
+    font-size: 1em;
+    min-width: 5.6em;
+    padding: .35em .45em;
+  }
+}
+
+@media only screen and (max-width: 700px) {
+	.toolbar-btn span {
+		display: none;
+	}
 }
 
 #activity{
@@ -188,23 +234,52 @@ h6{
 	font-size: 1.1em;
 }
 
-#zoom {	
+#zoom {
 	bottom: 0px;
 	left: calc(50% - 6.1em);
 	border-radius: 10em;
 	overflow: hidden;
-	background-color: rgba(0,0,0,.5);
+	background: rgba(0,0,0,.55);
 	font-size: .8em;
+	border: 1px solid rgba(255,255,255,.14);
 }
-#zoom label, #zoom p {
+#zoom label, #zoom p, #zoom button {
 	padding: .5em;
-	display: inline-block;
+	display: inline-flex;
+	align-items: center;
 	margin: 0;
+	border: 0;
+	color: inherit;
+}
+#zoom button:hover{
+	background-color: rgba(255,255,255,.12);
 }
 #zoom #zoomperc{
 	width: 3em;
 	text-align: center;
 	vertical-align: middle;
+}
+
+#hint{
+	top: 0;
+	right: 0;
+	font-size: .8em;
+	padding: .45em .7em;
+	display: flex;
+	align-items: center;
+	gap: .4em;
+	background: rgba(0,0,0,.45);
+	max-width: 22em;
+	border: 1px solid rgba(255,255,255,.12);
+}
+#hint i{
+	font-size: 1.1rem;
+	color: #ffd86b;
+}
+@media only screen and (max-width: 700px) {
+	#hint{
+		display: none;
+	}
 }
 
 #ctxmenu{
@@ -264,9 +339,12 @@ h6{
 	position: relative;
 	height: 300vmax;
 	width: 300vmax;
-	background-image: url(https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Pixel_grid_4000x2000.svg/1200px-Pixel_grid_4000x2000.svg.png);
-	background-repeat: repeat;
-	background-size: 10em;
+	background-color: #05223a;
+	background-image:
+		radial-gradient(circle at 1px 1px, rgba(255,255,255,.18) 1px, transparent 0),
+		linear-gradient(90deg, rgba(0,0,0,.16) 1px, transparent 1px),
+		linear-gradient(0deg, rgba(0,0,0,.16) 1px, transparent 1px);
+	background-size: 26px 26px, 130px 130px, 130px 130px;
 	transform-origin: 0 0;
 }
 .selectionRect{
@@ -280,12 +358,14 @@ h6{
 
 footer {
 	position: relative;
-	padding: 1em 1em;
-	border-top: thin solid #008cba;
+	padding: .85em 1em;
+	border-top: thin solid #0ba6d8;
+	background: linear-gradient(180deg, rgba(0,27,46,.98) 0%, rgba(2,37,58,.98) 100%);
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: center;
 	z-index: 2;
+	box-shadow: 0 -3px 14px rgba(0,0,0,.3);
 }
 
 dialog{
