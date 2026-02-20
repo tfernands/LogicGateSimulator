@@ -33,16 +33,16 @@
   <script type="text/javascript" src="scripts/index.js" defer></script>
   <script type="text/javascript">
     function toogle_fullscreen(){
-      e = document.getElementById('fullscreen');
-      if (document.fullscreen){
+      const icon = document.getElementById('fullscreen');
+      if (document.fullscreenElement){
         document.exitFullscreen()
-        .then(() => e.innerHTML = 'fullscreen')
-        .catch((err) => console.error(err))        
+        .then(() => icon.innerHTML = 'fullscreen')
+        .catch((err) => console.error(err));
       }
       else{
-        document.getElementsByTagName('html')[0].requestFullscreen()
-        .then(() => e.innerHTML = 'fullscreen_exit')
-        .catch((err) => console.error(err))       
+        document.documentElement.requestFullscreen()
+        .then(() => icon.innerHTML = 'fullscreen_exit')
+        .catch((err) => console.error(err));
       }
     }
     function criar_componente(){
@@ -106,13 +106,16 @@
   <!-- HEADER -->
   <div>
     <header>
-      <label class="btn" onclick="toogle_fullscreen()"><i id="fullscreen" class="material-icons">fullscreen</i></button></label>    <input id='project_name' type="text" value="Portas Lógicas">
-      <span class="fright">
-        <label class="btn" onclick="document.getElementById('dialog-nc').showModal()"><i class="material-icons">add</i></label>
-        <label class="btn" onclick="save()"><i class="material-icons">file_download</i></label>
-        <label class="btn" for='load_files'><i class="material-icons">file_upload</i></label>
+      <div class="toolbar-group">
+        <button class="btn icon-btn" onclick="toogle_fullscreen()" title="Tela cheia" type="button"><i id="fullscreen" class="material-icons">fullscreen</i></button>
+        <input id='project_name' type="text" value="Portas Lógicas" aria-label="Nome do projeto">
+      </div>
+      <div class="fright toolbar-group">
+        <button class="btn toolbar-btn" onclick="document.getElementById('dialog-nc').showModal()" title="Novo módulo" type="button"><i class="material-icons">add</i><span>Novo</span></button>
+        <button class="btn toolbar-btn" onclick="save()" title="Salvar projeto" type="button"><i class="material-icons">file_download</i><span>Salvar</span></button>
+        <label class="btn toolbar-btn" for='load_files' title="Carregar projeto"><i class="material-icons">file_upload</i><span>Carregar</span></label>
         <input class="btn" type="file" id="load_files" onchange="load(this.files)">
-      </span>
+      </div>
     </header>
   </div>
   <nav></nav>
@@ -124,9 +127,14 @@
 
       <!-- ZOOM BUTTONS -->
       <div id="zoom" class="float glass">
-        <label onclick="setZoom(getZoom()*1.2)"><i class="material-icons">zoom_in</i></label>
+        <button class="icon-btn" onclick="setZoom(getZoom()*1.2)" title="Aproximar" type="button"><i class="material-icons">zoom_in</i></button>
         <label onclick="setZoom(1)" id='zoomperc'>100%</label>
-        <label onclick="setZoom(getZoom()*.8)"><i class="material-icons">zoom_out</i></label>
+        <button class="icon-btn" onclick="setZoom(getZoom()*.8)" title="Afastar" type="button"><i class="material-icons">zoom_out</i></button>
+      </div>
+
+      <div id="hint" class="float glass">
+        <i class="material-icons">tips_and_updates</i>
+        <span><strong>Dica:</strong> Clique com o botão direito nos terminais para renomear.</span>
       </div>
 
     </div>
